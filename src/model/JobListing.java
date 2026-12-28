@@ -9,7 +9,7 @@ public class JobListing extends PortalItem {
 
     public JobListing(int id, String name, String skill, double budget, boolean isOpen) {
         super(id, name);
-        this.skill = skill;
+        setSkill(skill);
         setBudget(budget);
         this.isOpen = isOpen;
     }
@@ -26,8 +26,15 @@ public class JobListing extends PortalItem {
         return isOpen;
     }
 
+    public void setSkill(String skill) {
+        if (skill == null || skill.trim().isEmpty()) {
+            throw new IllegalArgumentException("Skill cannot be empty");
+        }
+        this.skill = skill.trim();
+    }
+
     public void setBudget(double budget) {
-        if (budget < 0) {
+        if (Double.isNaN(budget) || budget < 0) {
             throw new IllegalArgumentException("Budget < 0");
         }
         this.budget = budget;
@@ -49,7 +56,9 @@ public class JobListing extends PortalItem {
 
     @Override
     public boolean equals(Object o) {
+        if (this == o) return true;
         if (!super.equals(o)) return false;
+        if (getClass() != o.getClass()) return false;
         JobListing that = (JobListing) o;
         return Double.compare(that.budget, budget) == 0
                 && isOpen == that.isOpen
