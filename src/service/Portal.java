@@ -9,14 +9,17 @@ import java.util.Comparator;
 import java.util.List;
 
 public class Portal {
-    private List<PortalItem> items = new ArrayList<>();
+    private final List<PortalItem> items = new ArrayList<>();
 
     public void addItem(PortalItem item) {
+        if (item == null) {
+            throw new IllegalArgumentException("Item cannot be null");
+        }
         items.add(item);
     }
 
     public List<PortalItem> getAll() {
-        return items;
+        return new ArrayList<>(items);
     }
 
     public List<JobListing> getOpenJobs() {
@@ -34,7 +37,10 @@ public class Portal {
 
     public List<PortalItem> searchByName(String text) {
         List<PortalItem> found = new ArrayList<>();
-        String q = text.toLowerCase();
+        if (text == null) {
+            return found;
+        }
+        String q = text.trim().toLowerCase();
         for (PortalItem item : items) {
             if (item.getName().toLowerCase().contains(q)) {
                 found.add(item);
@@ -45,7 +51,7 @@ public class Portal {
 
     public List<PortalItem> sortByName() {
         List<PortalItem> copy = new ArrayList<>(items);
-        copy.sort(Comparator.comparing(PortalItem::getName));
+        copy.sort(Comparator.comparing(PortalItem::getName, String.CASE_INSENSITIVE_ORDER));
         return copy;
     }
 
