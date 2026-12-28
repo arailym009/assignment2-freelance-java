@@ -36,5 +36,12 @@ public class Main {
         for (Freelancer f : portal.sortFreelancersByRating()) {
             System.out.println(f);
         }
+
+        System.out.println("\nValidation check:");
+        try {
+            new Freelancer(3, "Test", "Java", -5, 4.0);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Caught expected error: " + e.getMessage());
+        }
     }
 }
