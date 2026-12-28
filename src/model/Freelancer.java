@@ -9,7 +9,7 @@ public class Freelancer extends PortalItem {
 
     public Freelancer(int id, String name, String skill, double rate, double rating) {
         super(id, name);
-        this.skill = skill;
+        setSkill(skill);
         setRate(rate);
         setRating(rating);
     }
@@ -26,15 +26,22 @@ public class Freelancer extends PortalItem {
         return rating;
     }
 
+    public void setSkill(String skill) {
+        if (skill == null || skill.trim().isEmpty()) {
+            throw new IllegalArgumentException("Skill cannot be empty");
+        }
+        this.skill = skill.trim();
+    }
+
     public void setRate(double rate) {
-        if (rate < 0) {
+        if (Double.isNaN(rate) || rate < 0) {
             throw new IllegalArgumentException("Rate < 0");
         }
         this.rate = rate;
     }
 
     public void setRating(double rating) {
-        if (rating < 0 || rating > 5) {
+        if (Double.isNaN(rating) || rating < 0 || rating > 5) {
             throw new IllegalArgumentException("Rating must be 0..5");
         }
         this.rating = rating;
@@ -52,7 +59,9 @@ public class Freelancer extends PortalItem {
 
     @Override
     public boolean equals(Object o) {
+        if (this == o) return true;
         if (!super.equals(o)) return false;
+        if (getClass() != o.getClass()) return false;
         Freelancer that = (Freelancer) o;
         return Double.compare(that.rate, rate) == 0
                 && Double.compare(that.rating, rating) == 0
@@ -64,3 +73,4 @@ public class Freelancer extends PortalItem {
         return Objects.hash(super.hashCode(), skill, rate, rating);
     }
 }
+    
